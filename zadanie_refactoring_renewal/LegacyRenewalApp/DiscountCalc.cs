@@ -43,7 +43,42 @@ public class DiscountCalc
             
         }
         
+        // seat count
         
+        if (seatCount >= 50)
+        {
+            totalDiscount += baseAmount * 0.12m;
+            noteList.Add("large team discount");
+        }
+        else if (seatCount >= 20)
+        {
+            totalDiscount += baseAmount * 0.08m;
+            noteList.Add($"small team discount");
+        }
+        else if (seatCount >= 10)
+        {
+            totalDiscount += baseAmount * 0.04m;
+            noteList.Add($"small team discount");
+        }
         
+        // lolay points
+        
+        if (useLoyalPoints && customer.LoyaltyPoints > 0)
+        {
+            int pointsToUse = customer.LoyaltyPoints > 200 ? 200 : customer.LoyaltyPoints;
+            totalDiscount += pointsToUse;
+            noteList.Add($"loyalty points used: {pointsToUse}");
+        }
+
+        return new DiscountResult
+        {
+            Amount = totalDiscount,
+            Notes = noteList.Count > 0 ? string.Join("; ", noteList) + "; " : ""
+        };
+        
+
+
+
+
     }
 }
